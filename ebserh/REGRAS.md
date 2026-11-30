@@ -40,6 +40,7 @@ Estas regras valem para qualquer sessão futura. Ler antes de mexer.
 
 - Progresso salvo sempre (regra obrigatória): tudo que o Romero conclui (etapas, aulas, questões, simulados, revisões, Julgue os itens, pegadinhas) vai para `data/users/<uid>/rota` e `banco`, com cópia no navegador. `S.evo` guarda um retrato diário do edital (dominados/estudados). O painel "Sua evolução" (Desempenho) mostra sequência, semanas, curva e linha do tempo. Novo recurso de estudo deve chamar `persist()`/`bsave()`.
 - Toda questão errada ou em branco (simulado, caderno de erros, revisão) mostra o comentário da fonte (`q.e`) e, ao abrir, gera sozinha a explicação por IA (por que a certa, por que a marcada está errada). Sem `q.e`, a IA cobre. Contexto `sim|<id>` em `qFromCtx`.
+- Cadernos de Legislação SUS do TEC (bancas variadas) entram completos, com a banca no início da fonte ("IBFC · …"); o raio-X estatístico só conta "FGV". Certo/Errado (2 alternativas) é aceito. Qualquer simulado com 40+ questões conta como diagnóstico; assunto respondido vira "diagnosticado" no anel. Docs `polc1..9`, `espc11`. Parser: `tec8/parse8.py` (matéria "Direito Sanitário e Saúde"), `tec8/build8.py`.
 
 ## 4. Uso e direitos autorais
 - DECISÃO DO ROMERO (21/11/2026): desistiu de comercializar. A plataforma é só de uso pessoal. Regras de venda (marca, logo, selo FGV,
