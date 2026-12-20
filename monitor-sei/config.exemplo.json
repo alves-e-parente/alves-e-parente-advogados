@@ -1,0 +1,8 @@
+{
+  "nome_processo": "Processo de insalubridade",
+  "url": "COLE_AQUI_O_LINK_DA_CONSULTA_PUBLICA",
+  "ntfy_topic": "sei-troque-por-um-nome-longo-e-aleatorio-9f3k2x",
+  "ntfy_server": "https://ntfy.sh",
+  "min_linhas": 5,
+  "ignorar_regex": []
+}
