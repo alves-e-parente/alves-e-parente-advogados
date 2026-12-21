@@ -69,6 +69,15 @@ Estas regras valem para qualquer sessão futura. Ler antes de mexer.
 - Esquemas visuais: campo `vis` na aula (tipos `cmp`, `flow`, `scale`, `stats`, `cycle`, `svg`). SVG passa por `safeSvg()`.
   Fallback "Gerar esquema visual (IA)" salva por usuário em `data/users/<uid>/ia/vis`.
 
+### Interface e método (v69)
+- Paleta Enigma (Preto Cadeado 60%, Pergaminho 30%, Verde Lanterna #3BE38B 10%) é a padrão; o botão no topo volta para a verde. Pergaminho nas superfícies de leitura (raio-x, estudo guiado, cartões secundários).
+- Quiz dentro da aula mostra UMA questão por vez (números para navegar). A aula não se recarrega sozinha ao terminar: o aluno lê as explicações e toca para seguir.
+- Toda aula tem mapa mental automático (Conceito, Números, Pegadinhas), sem repetir o texto em cartões.
+- No celular a navegação fica embaixo, com as 7 abas visíveis.
+- Início: próxima ação, Treino do dia (10 questões intercaladas: erros, revisões vencidas, inéditas de maior peso), meta de 25 questões/dia e nível por área.
+- "Concluir aula e agendar revisões" agenda 7 dias. Revisão errada ou com dificuldade volta em 2 dias. Só vira Retido quem já passou no portão.
+- Teste local: cópia da página com window.claude simulado e dados do banco; percorrer telas e fluxos em 390 e 1200 px antes de publicar.
+
 ## 6. Testes antes de publicar
 - Sintaxe de todos os `<script>`; render das 247 aulas em 1200 e 390 px sem erro e sem estouro horizontal (`t22/t32`);
   oito telas em 4 larguras (`t24`); teste das marcações e imagens (`t33`).
@@ -77,7 +86,7 @@ Estas regras valem para qualquer sessão futura. Ler antes de mexer.
 ## 7. Pendências conhecidas
 - Julgue os itens: itens sem confiança continuam pulados. Pendências: detalhes da Diretriz HAS 2025 (PREVENT, cortes), diurético na IC, PAM-alvo da SSC 2026, quarentena e vigilância sentinela fora do que foi lido.
 - 703 questões reais recentes (240 + 463) sem comentário escrito (botão "Explicar por IA" cobre).
-- Esquemas curados em 21 assuntos; o resto usa o botão de IA.
+- Esquemas curados em 21 assuntos; todos têm mapa mental automático.
 - Revisão clínica externa de aulas, comentários e autorais; arquivos MP4 dos vídeos; mais cadernos TEC (Português FGV).
 - Autorais de ética seguem princípios gerais, pois falta o texto do Código de Conduta da Ebserh.
 - Figma exige autorização do Romero no conector.
