@@ -83,7 +83,10 @@ Estas regras valem para qualquer sessão futura. Ler antes de mexer.
 - Página `#vespera`: prova em 1 página, mapa dos números (com modo de autoteste) e certo ou errado em 13 matérias. Dados em `const JM` no `index.html`; respostas salvas em `ce`.
 - Toda aula não-Português tem "Caso para aplicar". Casos e complementos ficam no banco, `aulas/jm1` (campos `caso`, `cx`, `px`, `ref2`, marca `jm:1`).
 - Estatuto Social em vigor: AG de 15/04/2026. Correção de questão `leg-n05` em `QFIX` no `index.html`.
-- PDF impresso: volumes A4 gerados da mesma base. Regerar quando o conteúdo ou o edital mudar. Não subir o PDF ao GitHub.
+- PDF impresso (v72): VOLUME ÚNICO A4, na ordem do edital, sem misturar temas (urgência em urgência, criança em criança). Cada assunto (menor unidade) traz: esquema, figura, resumo completo, caso, pegadinhas, 5 questões e gabarito comentado. Não reduzir conteúdo. Não subir o PDF ao GitHub.
+- Escolha das 5 questões: FGV primeiro, mais prováveis na prova; completar com autorais. Simulado final sem repetir questão do livro.
+- Figuras: Servier Medical Art (CC BY 4.0, sempre com crédito) e desenhos próprios em SVG (`tools/pdf/art.js`). Bebês sempre de fralda. Cores com significado (Manchester, mapa de riscos) usam a cor real.
+- Revisão de atualidade: `aulas/rev1` (campo `set`, marca `rv:1`) substitui campos das aulas, por último. Questões novas em `questoes/nv1`; comentários e notas "Atualização" em `questoes/com1` (marca `qe:1`).
 
 - v71: restos de cabeçalho de PDF nas alternativas são limpos no carregamento (`qClean`). Ferramentas do impresso em `ebserh/tools/pdf/`.
 - Ao importar questões, conferir se a última alternativa não arrastou cabeçalho ou rodapé, e se o comentário bate com o gabarito.

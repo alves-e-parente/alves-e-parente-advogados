@@ -1,5 +1,6 @@
-# Material impresso (5 volumes A4)
-1. `EBSERH_DIR` = pasta com cópia local da plataforma em `site/`, servida em `127.0.0.1:8765`.
-2. `node export.js` gera `pdf/data.json` e as figuras.
-3. `node mkpdf.js` gera `pdf/out/*.pdf`.
-Não versionar `data.json` nem os PDFs.
+# Material impresso (volume único A4)
+1. `node export.js` gera `pdf/data.json` e as figuras da plataforma.
+2. `prep.py` junta base, revisões (`rev.json`), ordem do edital (`order.py`), esquemas, figuras e 5 questões por assunto.
+3. `node mkpdf.js` gera o PDF. `node mkpdf.js ENF-001,PT-03` gera só uma amostra.
+`art.js` contém os desenhos próprios (Apgar, ECG, agulhas, posições).
+Não versionar dados, questões, imagens baixadas nem PDFs.
