@@ -85,6 +85,9 @@ Estas regras valem para qualquer sessão futura. Ler antes de mexer.
 - Estatuto Social em vigor: AG de 15/04/2026. Correção de questão `leg-n05` em `QFIX` no `index.html`.
 - PDF impresso: volumes A4 gerados da mesma base. Regerar quando o conteúdo ou o edital mudar. Não subir o PDF ao GitHub.
 
+- v71: restos de cabeçalho de PDF nas alternativas são limpos no carregamento (`qClean`). Ferramentas do impresso em `ebserh/tools/pdf/`.
+- Ao importar questões, conferir se a última alternativa não arrastou cabeçalho ou rodapé, e se o comentário bate com o gabarito.
+
 ## 6. Testes antes de publicar
 - Sintaxe de todos os `<script>`; render das 247 aulas em 1200 e 390 px sem erro e sem estouro horizontal (`t22/t32`);
   oito telas em 4 larguras (`t24`); teste das marcações e imagens (`t33`).
