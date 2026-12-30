@@ -1,6 +1,9 @@
 # mix.py <id>: narração + trilha sintética própria + efeitos -> saida/<id>.mp4
 import sys,json,subprocess,numpy as np,soundfile as sf
-id=sys.argv[1];sr=48000;v,_=sf.read(f'saida/{id}-voz.wav');TL=json.load(open(f'videos/{id}.tl.json'));EV=json.load(open(f'videos/{id}.ev.json'));N=len(v);rng=np.random.default_rng(3)
+import os
+id=sys.argv[1];sr=48000
+if not os.path.exists(f'saida/{id}-voz.ok'): sys.exit('voz sem aprovação de sotaque brasileiro: rode voz.py')
+v,_=sf.read(f'saida/{id}-voz.wav');TL=json.load(open(f'videos/{id}.tl.json'));EV=json.load(open(f'videos/{id}.ev.json'));N=len(v);rng=np.random.default_rng(3)
 def nota(f,d,a=.004,q=5.):
     t=np.arange(int(d*sr))/sr;return (np.sin(2*np.pi*f*t)+.35*np.sin(4*np.pi*f*t)*np.exp(-t*9)+.12*np.sin(8*np.pi*f*t)*np.exp(-t*20))*np.exp(-t*q)*np.minimum(1,t/a)
 def poe(b,s,t,g):

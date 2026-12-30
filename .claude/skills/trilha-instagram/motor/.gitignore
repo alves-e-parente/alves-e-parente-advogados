@@ -1,8 +1,11 @@
 node_modules/
 tv/
+cb/
 saida/
-voz/f/
+voz/b/
 voz/*.pt
+voz/*.log
+voz/jobs.json
 tex/*-[0-9].jpg
 videos/*.json
 c-*.png
