@@ -9,4 +9,6 @@
 ## Instagram do livro Trilha Enfermagem
 - Skill: `.claude/skills/trilha-instagram`. Ritmo: 5 posts por semana, vídeo seg/qua/sex e pôster ter/qui.
 - Pôsteres: padrão visual aprovado pelo dono ("perfeitos"). Mantenha.
+- Público (decisão de 30/12/2026): vídeos, pôsteres, capas e legendas falam só de **concursos de Enfermagem**, sem citar HU Brasil ou Ebserh. O livro continua específico; não diga que ele cobre todos os concursos.
+- Legendas prontas acompanham toda entrega (Instagram e TikTok).
 - Não suba ao GitHub páginas do livro, banco de questões ou vídeos.

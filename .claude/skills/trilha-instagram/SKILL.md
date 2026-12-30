@@ -1,6 +1,6 @@
 ---
 name: trilha-instagram
-description: Produz os posts do Instagram do livro Trilha Enfermagem (concurso HU Brasil/Ebserh) - vídeos-resumo 3D em blocos com narração em português do Brasil com trava de sotaque, pôsteres, capas, legendas e cronograma. Use quando pedirem vídeo, reel, pôster, post, legenda, "próxima semana do Instagram" ou "produzir o assunto X".
+description: Produz os posts do Instagram do livro Trilha Enfermagem (concursos de Enfermagem) - vídeos-resumo 3D em blocos com narração em português do Brasil com trava de sotaque, pôsteres, capas, legendas e cronograma. Use quando pedirem vídeo, reel, pôster, post, legenda, "próxima semana do Instagram" ou "produzir o assunto X".
 ---
 
 # Trilha Enfermagem no Instagram
@@ -13,10 +13,16 @@ Ritmo: 5 posts por semana. Vídeo seg/qua/sex, pôster ter/qui. Cada assunto de 
 - "Produza ENF-0XX": 1 vídeo + capa + legenda.
 - Conteúdo: use o livro/plataforma (resumo, pegadinhas, atualizações, fonte). Sem os dados, peça o PDF. Nunca escreva dose, prazo ou norma de memória: confira em fonte atual (MS, Anvisa, Cofen, AHA).
 
+## Público: concursos de Enfermagem em geral
+Decisão do dono (30/12/2026): vídeos, pôsteres, capas e legendas falam de **concursos**, sem citar HU Brasil ou Ebserh, para ampliar o público.
+- Fala: "Na prova de concurso, ...". Etiqueta: "ENFERMAGEM · CONCURSOS". Hashtags: #enfermagem #concursos #concursoenfermagem #enfermeiro + 1 do assunto. Sem #ebserh.
+- Escolha temas cobrados em qualquer banca. Assunto que só existe no edital da Ebserh (estatuto, regulamentos próprios) fica fora das redes.
+- Exceção: o livro continua sendo específico para a HU Brasil (Ebserh). A capa dele e o aviso de independência ficam no fecho. Na legenda, não diga nem sugira que o livro cobre todos os concursos.
+
 ## Roteiro do vídeo (50 a 65 s, 13 a 15 falas)
 1. Caso em 1 frase, com o erro já em cena. "O bebê nasceu rosado, mas com as mãos e os pés roxos."
 2. A conduta errada do colega.
-3. "Na prova da Ebserh, esse X é o erro."
+3. "Na prova de concurso, esse X é o erro."
 4. A regra, em 4 a 6 falas curtas. Uma ideia e um número por fala.
 5. "E a pegadinha é essa: ..."
 6. A conduta certa.
@@ -57,7 +63,7 @@ Decisão do dono (30/12/2026): ouviu 8 vozes e escolheu a **voz 3** "com toda ce
 - **Fluidez:** gere blocos de 2 a 4 falas de uma vez. Frase por frase colada soa robotizada. Não acelere com `atempo`.
 - **Trava:** `voz.py` só aceita o bloco se a voz for a mesma da referência (semelhança acima de 0,97), com sotaque do Brasil, texto, ritmo e silêncios corretos. Refaz até 5 vezes e para com erro se reprovar. `mix.py` não monta vídeo sem `saida/<id>-voz.ok`. Nunca contorne a trava.
 - **Limite da trava:** ela separa Brasil de Portugal, mas não detecta sotaque regional nem fala embolada. Claude não ouve: peça a opinião do dono.
-- "Ebserh" se escreve `Ebissér` em `say`; "PDF" é `pê dê éfe`; números por extenso; prefira "desfibrilador" a "DEA". Vocabulário brasileiro sempre.
+- "PDF" é `pê dê éfe`; números por extenso; prefira "desfibrilador" a "DEA". Vocabulário brasileiro sempre.
 - Na legenda do post, inclua "Narração com voz de IA."
 - Tempo: cerca de 9 s de processamento por segundo de fala (4 núcleos). Rode em segundo plano.
 
@@ -68,7 +74,7 @@ Decisão do dono (30/12/2026): ouviu 8 vozes e escolheu a **voz 3** "com toda ce
 - Confira na folha se objeto importante não ficou atrás de personagem ou cortado.
 
 ## Legenda do post
-Gancho em 1 linha, 4 a 7 pontos, chamada (salvar, comentar ou marcar), "Livro Trilha Enfermagem: link na bio", fonte, "Conteúdo para estudo", "Narração com voz de IA." (só nos vídeos), 5 hashtags.
+Entregue sempre a legenda pronta junto com o post, para Instagram e TikTok (mais curta). Gancho em 1 linha, 4 a 7 pontos, chamada (salvar, comentar ou marcar), "Livro Trilha Enfermagem: link na bio", fonte, "Conteúdo para estudo", "Narração com voz de IA." (só nos vídeos), 5 hashtags.
 
 ## Limites
 - Não copie texto, personagem, marca ou questão de outra página. A referência é só o método.

@@ -13,11 +13,11 @@ export default {
   const s=new L.THREE.Shape();[[.25,1],[-.45,-.1],[0,-.1],[-.2,-1],[.5,.2],[.05,.2]].forEach((p,i)=>i?s.lineTo(...p):s.moveTo(...p));o.raio=at(G(new L.THREE.Mesh(new L.THREE.ExtrudeGeometry(s,{depth:.2,bevelEnabled:true,bevelSize:.04,bevelThickness:.04}),L.mat(C.amarelo,{emissive:C.lar2,emissiveIntensity:.6}))),1.35,2.9,1);
   pac.deita(.4,.95,-.6,-1);return o;},
  linhas:[
-  {id:'a',cap:'O paciente parou de responder.',on:['leito','pac','enf','colega','mon'],cam:[[1.6,2.6,8.6],[.3,1.5,-.4],[1.1,2.5,7.8],[.3,1.5,-.4]],pill:{txt:'ENFERMEIRO · EBSERH',cor:'branco'},
+  {id:'a',cap:'O paciente parou de responder.',on:['leito','pac','enf','colega','mon'],cam:[[1.6,2.6,8.6],[.3,1.5,-.4],[1.1,2.5,7.8],[.3,1.5,-.4]],pill:{txt:'ENFERMAGEM · CONCURSOS',cor:'branco'},
    fn(o,c){o.colega.position.set(-.9,0,.55);o.colega.rotation.y=2.75;o.colega.pose([-1.0,0,-.5],[-1.05,0,-.45],.25);o.enf.position.set(1.55,0,.6);o.enf.rotation.y=-.75;o.enf.humor('medo');o.enf.pose([-.2,-.1],[-1.3-.1*Math.sin(c.t*6),.1,-.3],.05);o.mon.children[0].tick(c.T,'fv','--');}},
   {id:'b',cap:'E o colega ficou *meio* *minuto* procurando o pulso.',on:['leito','pac','enf','colega','mon','rel'],cam:[[.2,2.7,7.2],[-.2,1.75,-.5],[-.3,2.6,6.3],[-.4,1.8,-.5]],pill:{txt:'30 SEGUNDOS NO PULSO?',cor:'azul',em:'meio'},
    fn(o,c){o.colega.position.set(-.75,0,.5);o.colega.rotation.y=2.7;o.colega.pose([-1.15,0,-.5],[-1.2,0,-.5],.35);o.enf.position.set(1.7,0,.7);o.enf.rotation.y=-.8;o.rel.hora(0,c.u*Math.PI);o.mon.children[0].tick(c.T,'fv','--');}},
-  {id:'c',cap:'Na prova da *Ebserh*, essa demora é o *erro.*',say:'Na prova da Ebissér, essa demora é o erro.',on:['leito','pac','colega','rel','x'],cam:[[-.7,2.6,6.4],[-.9,2.2,-.6],[-1.1,2.75,5.4],[-1.3,2.6,-.8]],pill:{txt:'A DEMORA É O ERRO',cor:'erro',em:'erro'},treme:'erro',
+  {id:'c',cap:'Na prova de *concurso*, essa demora é o *erro.*',say:'Na prova de concurso, essa demora é o erro.',on:['leito','pac','colega','rel','x'],cam:[[-.7,2.6,6.4],[-.9,2.2,-.6],[-1.1,2.75,5.4],[-1.3,2.6,-.8]],pill:{txt:'A DEMORA É O ERRO',cor:'erro',em:'erro'},treme:'erro',
    fn(o,c){o.rel.hora(0,Math.PI);const k=c.mola((c.t-c.quando('erro'))/.5);o.x.position.set(-1.5,2.95,-1.3);o.x.scale.setScalar(Math.max(.001,k*.8));}},
   {id:'d',cap:'Você tem até *dez* *segundos* para reconhecer:',on:['leito','pac','enf','rel'],corte:1,cam:[[1,2.8,7],[.2,1.75,-.5],[.5,2.7,6.2],[0,1.75,-.5]],pill:{txt:'ATÉ 10 SEGUNDOS',cor:'certo',em:'dez'},
    fn(o,c){o.rel.hora(0,Math.min(1,c.u*1.1)*Math.PI/3);o.enf.humor('');o.enf.position.set(.2,0,.55);o.enf.rotation.y=2.9;o.enf.pose([-1.1,0,-.5],[-1.15,0,-.5],.3);}},
