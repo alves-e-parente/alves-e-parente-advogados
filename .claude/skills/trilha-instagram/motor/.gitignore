@@ -1,0 +1,9 @@
+node_modules/
+tv/
+saida/
+voz/f/
+voz/*.pt
+tex/*-[0-9].jpg
+videos/*.json
+c-*.png
+package*.json

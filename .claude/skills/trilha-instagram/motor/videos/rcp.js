@@ -1,0 +1,41 @@
+import {fecho} from './fecho.js';
+// ENF-080 Suporte básico de vida e RCP
+export default {
+ codigo:'ENF-080',capa:{t:3,titulo:'30 segundos|procurando pulso?|*É o erro*'},paginas:['rcp-3.jpg','rcp-2.jpg','rcp-1.jpg'],
+ monta(L){const {C,at,G}=L;
+  const enf=L.pessoa({coque:true,blusa:C.azul}),colega=L.pessoa({pele:C.pele2,cabelo:'#4a2d18',blusa:C.verde,jaleco:true}),pac=L.pessoa({pele:C.pele2,cabelo:'#c9c4bb',blusa:'#C6D8EA',calca:'#C6D8EA'});
+  const o={enf,colega,pac,leito:at(L.leito(),.4,0,-.6),mon:at(G(L.monitor(),at(L.cyl(.05,.05,2.2,C.cinza),0,-1.55,-.12)),2.75,2.5,-2),rel:at(L.relogio(.75),-1.55,2.95,-1.6),
+   aviso:at(L.telefone('AJUDA','chame a equipe'),1.7,1.9,1.5,-.35),dea:at(L.dea(),1.7,1.75,1.4,-.2),
+   cor:L.coracao(),torax:at(L.torax(),0,1,.6),maos:L.maos(),regua:null,amp:at((()=>{const g=G(L.cyl(.2,.2,.7,'#B87333',20,{transparent:true,opacity:.8}),at(L.cyl(.09,.13,.25,'#B87333'),0,.46),at(L.cyl(.1,.1,.18,C.amarelo),0,.62));g.add(at(L.painel(.62,.3,L.tela(300,150,(x,W,H)=>{L.rr(x,0,0,W,H,10,'#fff');x.fillStyle=C.navy;x.textAlign='center';L.ajusta(x,'ADRENALINA',W*.9,60);x.fillText('ADRENALINA',W/2,95);}),.2),0,0,.205));g.scale.setScalar(1.35);return g;})(),1.35,2.35,1.1,-.15),p30:at(L.placa('30','compressões',{w:1.5,h:1.35}),-.86,2.45,.8,.12),p2:at(L.placa('2','ventilações',{w:1.5,h:1.35,cor:C.verdeE}),.86,2.45,.8,-.12),
+   tela1:at(L.monitor('fv','FV'),0,2.4,.4),tela2:at(L.monitor('fv','TVSP'),0,2.4,.4),raio:null,plano:at(L.monitor('reta','0'),0,2.4,.4),x:at(L.xis(.85),0,2.4,.75)};
+  // régua de profundidade
+  const g=G(at(L.box(.5,1.5,.08,C.amarelo,.04),0,0,0));for(let i=0;i<=8;i++)g.add(at(L.box(i%2?.18:.3,.03,.02,C.navy,.005),-.08,.68-i*.17,.05));o.regua=at(g,1.0,1.45,1.5);
+  const s=new L.THREE.Shape();[[.25,1],[-.45,-.1],[0,-.1],[-.2,-1],[.5,.2],[.05,.2]].forEach((p,i)=>i?s.lineTo(...p):s.moveTo(...p));o.raio=at(G(new L.THREE.Mesh(new L.THREE.ExtrudeGeometry(s,{depth:.2,bevelEnabled:true,bevelSize:.04,bevelThickness:.04}),L.mat(C.amarelo,{emissive:C.lar2,emissiveIntensity:.6}))),1.35,2.9,1);
+  pac.deita(.4,.95,-.6,-1);return o;},
+ linhas:[
+  {id:'a',cap:'O paciente parou de responder.',on:['leito','pac','enf','colega','mon'],cam:[[1.6,2.6,8.6],[.3,1.5,-.4],[1.1,2.5,7.8],[.3,1.5,-.4]],pill:{txt:'ENFERMEIRO · EBSERH',cor:'branco'},
+   fn(o,c){o.colega.position.set(-.9,0,.55);o.colega.rotation.y=2.75;o.colega.pose([-1.0,0,-.5],[-1.05,0,-.45],.25);o.enf.position.set(1.55,0,.6);o.enf.rotation.y=-.75;o.enf.humor('medo');o.enf.pose([-.2,-.1],[-1.3-.1*Math.sin(c.t*6),.1,-.3],.05);o.mon.children[0].tick(c.T,'fv','--');}},
+  {id:'b',cap:'E o colega ficou *meio* *minuto* procurando o pulso.',on:['leito','pac','enf','colega','mon','rel'],cam:[[.2,2.7,7.2],[-.2,1.75,-.5],[-.3,2.6,6.3],[-.4,1.8,-.5]],pill:{txt:'30 SEGUNDOS NO PULSO?',cor:'azul',em:'meio'},
+   fn(o,c){o.colega.position.set(-.75,0,.5);o.colega.rotation.y=2.7;o.colega.pose([-1.15,0,-.5],[-1.2,0,-.5],.35);o.enf.position.set(1.7,0,.7);o.enf.rotation.y=-.8;o.rel.hora(0,c.u*Math.PI);o.mon.children[0].tick(c.T,'fv','--');}},
+  {id:'c',cap:'Na prova da *Ebserh*, essa demora é o *erro.*',say:'Na prova da Ébserr, essa demora é o erro.',on:['leito','pac','colega','rel','x'],cam:[[-.7,2.6,6.4],[-.9,2.2,-.6],[-1.1,2.75,5.4],[-1.3,2.6,-.8]],pill:{txt:'A DEMORA É O ERRO',cor:'erro',em:'erro'},treme:'erro',
+   fn(o,c){o.rel.hora(0,Math.PI);const k=c.mola((c.t-c.quando('erro'))/.5);o.x.position.set(-1.5,2.95,-1.3);o.x.scale.setScalar(Math.max(.001,k*.8));}},
+  {id:'d',cap:'Você tem até *dez* *segundos* para reconhecer:',on:['leito','pac','enf','rel'],corte:1,cam:[[1,2.8,7],[.2,1.75,-.5],[.5,2.7,6.2],[0,1.75,-.5]],pill:{txt:'ATÉ 10 SEGUNDOS',cor:'certo',em:'dez'},
+   fn(o,c){o.rel.hora(0,Math.min(1,c.u*1.1)*Math.PI/3);o.enf.humor('');o.enf.position.set(.2,0,.55);o.enf.rotation.y=2.9;o.enf.pose([-1.1,0,-.5],[-1.15,0,-.5],.3);}},
+  {id:'e',cap:'não responde, não respira ou só faz *gasping*, e está *sem* *pulso.*',say:'não responde, não respira ou só faz gásping, e está sem pulso.',on:['leito','pac','enf'],cam:[[-.9,2.9,4.4],[-.25,1.35,-.6],[-.4,2.8,3.9],[-.35,1.35,-.6]],pill:[{txt:'NÃO RESPONDE',cor:'erro',em:'responde',ate:'respira'},{txt:'NÃO RESPIRA OU GASPING',cor:'erro',em:'respira',ate:'sem'},{txt:'SEM PULSO',cor:'erro',em:'sem'}],
+   fn(o,c){o.enf.position.set(.75,0,.6);o.enf.rotation.y=3.3;o.enf.pose([-1.0,0,-.5],[-1.05,0,-.5],.3);o.pac.boca.scale.y=1+2.5*Math.max(0,Math.sin(c.t*2.2));}},
+  {id:'f',cap:'Peça *ajuda*, peça o *DEA* e comece a *comprimir.*',say:'Peça ajuda, peça o déa e comece a comprimir.',on:['leito','pac','enf','aviso','dea'],corte:1,cam:[[1.9,2.5,7.4],[.9,1.6,0],[1.2,2.5,6.6],[.8,1.6,0]],pill:[{txt:'CHAME AJUDA',cor:'azul',em:'ajuda',ate:'dea'},{txt:'PEÇA O DEA',cor:'laranja',em:'dea',ate:'comprimir'},{txt:'COMECE A COMPRIMIR',cor:'certo',em:'comprimir'}],
+   fn(o,c){const q=c.quando('dea'),z=c.quando('comprimir');o.aviso.visible=c.t<q;o.dea.visible=c.t>=q;o.aviso.scale.setScalar(Math.max(.01,c.mola((c.t-c.quando('ajuda')+.1)/.6)));o.dea.scale.setScalar(Math.max(.01,c.mola((c.t-q)/.6)));o.dea.rotation.y=-.2+Math.sin(c.t*3)*.15;const b=c.t>z-.3?Math.abs(Math.sin(c.T*5.76))*.12:0;o.enf.position.set(.28,.12-b,.42);o.enf.rotation.y=Math.PI;o.enf.pose([-1.0,.28,0],[-1.0,-.28,0],.35);}},
+  {id:'g',cap:'São de *cem* a *cento* e *vinte* compressões por minuto.',on:['torax','maos','cor'],corte:1,cam:[[2.4,3.4,6.6],[0,2.15,.6],[1.5,3.1,5.9],[0,2.15,.6]],pill:{txt:'100 A 120 POR MINUTO',cor:'certo'},
+   fn(o,c){const p=Math.pow(Math.abs(Math.sin(c.T*Math.PI*110/60)),1.4);comp(o,p);o.cor.position.set(-1.05,3.2,.9);o.cor.bate(c.T,110);o.cor.scale.multiplyScalar(.62);}},
+  {id:'h',cap:'*Cinco* a *seis* centímetros, deixando o tórax *voltar.*',on:['torax','maos','regua'],cam:[[.6,2.3,6],[.25,1.85,.6],[1,2.2,5.1],[.45,1.8,.6]],pill:[{txt:'5 A 6 CM',cor:'certo',ate:'voltar'},{txt:'RETORNO COMPLETO',cor:'azul',em:'voltar'}],
+   fn(o,c){const p=.5-.5*Math.cos(c.t*Math.PI*1.25);comp(o,p);}},
+  {id:'i',cap:'*Trinta* compressões para *duas* ventilações.',on:['p30','p2','leito','pac','enf'],corte:1,cam:[[.2,2.7,8],[0,1.9,0],[0,2.6,7.2],[0,1.9,0]],pill:{txt:'30 : 2 SEM VIA AÉREA AVANÇADA',cor:'azul'},
+   fn(o,c){o.p30.scale.setScalar(Math.max(.01,c.mola(c.t/.6)));o.p2.scale.setScalar(Math.max(.01,c.mola((c.t-c.quando('duas'))/.6)));o.enf.position.set(.28,.12-Math.abs(Math.sin(c.T*5.76))*.12,-1.75);o.enf.rotation.y=0;o.enf.pose([-1.0,.28,0],[-1.0,-.28,0],.35);}},
+  {id:'j',cap:'Fibrilação ventricular e taquicardia *sem* *pulso* levam *choque.*',on:['tela1','raio'],corte:1,cam:[[1.1,2.7,6.9],[.15,2.25,.4],[-.5,2.5,6.2],[.1,2.25,.4]],pill:[{txt:'FV: CHOQUE',cor:'laranja',ate:'taquicardia'},{txt:'TV SEM PULSO: CHOQUE',cor:'laranja',em:'taquicardia'}],treme:'choque',
+   fn(o,c){o.tela1.scale.setScalar(1.75);o.tela1.tick(c.T,'fv',c.t<c.quando('taquicardia')?'FV':'TVSP');const k=c.t-c.quando('choque');o.raio.scale.setScalar(Math.max(.01,c.mola(k/.4))*1.1);}},
+  {id:'k',cap:'E a pegadinha é essa: *assistolia* *não* leva choque.',on:['plano','x','enf'],corte:1,cam:[[-.9,2.7,7.2],[0,2.1,.4],[-.2,2.6,6.2],[0,2.15,.4]],pill:[{txt:'PEGADINHA',cor:'erro',ate:'assistolia'},{txt:'ASSISTOLIA: SEM CHOQUE',cor:'erro',em:'assistolia'}],treme:'não',
+   fn(o,c){o.plano.scale.setScalar(1.4);o.plano.tick(c.T,'reta','0');o.x.position.set(.1,2.4,.9);const k=c.mola((c.t-c.quando('não'))/.5);o.x.scale.setScalar(Math.max(.001,k*.8));o.enf.position.set(-1.15,-.35,1.7);o.enf.rotation.y=.45;o.enf.humor('bravo');o.enf.pose([-.1,-.1],[-1.5,.2,-.2],0,.25);}},
+  {id:'l',cap:'A conduta é *comprimir* e dar *adrenalina* o quanto antes.',on:['leito','pac','enf','amp'],cam:[[1.7,2.6,7.2],[.4,1.5,-.3],[1.1,2.5,6.4],[.4,1.5,-.3]],corte:1,pill:[{txt:'COMPRESSÃO',cor:'certo',ate:'adrenalina'},{txt:'ADRENALINA 1 MG',cor:'certo',em:'adrenalina'}],
+   fn(o,c){o.enf.position.set(.28,.12-Math.abs(Math.sin(c.T*5.76))*.12,.42);o.enf.rotation.y=Math.PI;o.enf.pose([-1.0,.28,0],[-1.0,-.28,0],.35);o.amp.rotation.y=Math.sin(c.t*2)*.3;o.amp.scale.setScalar(1.35*Math.max(.01,c.mola((c.t-c.quando('adrenalina')+.15)/.5)));}},
+  ...fecho()]};
+function comp(o,p){o.torax.top.position.y=-.26*p;o.torax.top.scale.y=1;o.maos.position.set(0,1+1.05-.26*p,.6);}
