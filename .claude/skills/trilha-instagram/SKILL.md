@@ -46,6 +46,7 @@ $PY mix.py <id>                  # trilha, efeitos, -14 LUFS -> saida/<id>.mp4
 node poster.js <p1> <p2>         # saida/poster-<p>.png, 1080x1350
 ```
 Novo vídeo: copie `videos/apgar.js`. Cada linha tem `cap` (legenda), `say` (fala, se diferente), `on` (objetos visíveis), `cam` [posIni, alvoIni, posFim, alvoFim], `pill`, `fn(o,c)`. `c.quando('palavra')` devolve o segundo em que a palavra é dita.
+`videos/intro.js` é a apresentação da página (1º post, fixado). Usa miniaturas `tex/i-<vídeo>.jpg` e `tex/i-p<n>.jpg`, feitas das capas e pôsteres prontos.
 Novo pôster: acrescente um item em `posters/dados.js` (4 blocos + pegadinha + cena).
 
 ## Voz: SEMPRE a "voz 3", português do Brasil

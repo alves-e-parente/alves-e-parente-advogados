@@ -8,6 +8,7 @@ voz/*.pt
 voz/*.log
 voz/jobs.json
 tex/*-[0-9].jpg
+tex/i-*.jpg
 videos/*.json
 c-*.png
 package*.json

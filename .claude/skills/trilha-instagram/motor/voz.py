@@ -38,7 +38,10 @@ def blocos(L):
         novo=g and (sum(len(x['say']) for x in g)+len(l['say'])>190 or l['id'][0]=='z' and g[-1]['id'][0]!='z' or l['pausa'])
         if novo: B.append(g);g=[]
         g.append(l)
-    return B+[g]
+    B.append(g)
+    for a,b in zip(B,B[1:]):   # frase curta sozinha sai rápida e com timbre instável: junta com a última do bloco anterior
+        if len(b)==1 and len(b[0]['say'])<100 and len(a)>2 and (a[-1]['id'][0]=='z')==(b[0]['id'][0]=='z') and not a[-1]['pausa']: b.insert(0,a.pop())
+    return B
 def base(g): return 'voz/b/'+hashlib.md5((VH+' '.join(l['say'] for l in g)).encode()).hexdigest()[:10]
 def avalia(g,f):
     x=le(f);d=len(x)/16000;r=W.transcribe(x,language='pt',word_timestamps=True,fp16=False,condition_on_previous_text=False);w=[{'word':o['word'],'start':float(o['start']),'end':float(o['end'])} for s in r['segments'] for o in s['words']]
