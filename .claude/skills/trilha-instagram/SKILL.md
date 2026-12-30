@@ -13,6 +13,7 @@ O dono marca "Postado" no artefato "Cronograma Trilha Enfermagem" (https://claud
 - Antes de toda produção, leia a coleção `postados` do artefato (ids `V-ENF-000` vídeo, `P-ENF-000` pôster; `p:true` = postado) e o `plano.json`.
 - Não refaça nem reenvie o que está postado. A próxima entrega são os 5 primeiros itens do plano ainda não postados, salvo pedido diferente.
 - Nunca marque, desmarque ou apague registros de `postados`: só o dono faz isso. Ao atualizar a página, preserve a coleção e os ids do plano.
+- **Código de Ética:** o Cofen aprovou um novo em dez/2026 (vale 60 dias após sair no DOU). Antes de todo post de ética, confira no site do Cofen se já foi publicado e qual número recebeu.
 - Ao entregar, atualize no `plano.json` a legenda e o "pronto" dos itens novos.
 
 ## Pedidos comuns
