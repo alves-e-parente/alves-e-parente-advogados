@@ -8,6 +8,13 @@ description: Produz os posts do Instagram do livro Trilha Enfermagem (concursos 
 Meta: ensinar um assunto em menos de 1 minuto e levar ao livro (link na bio).
 Ritmo: 5 posts por semana. Vídeo seg/qua/sex, pôster ter/qui. Cada assunto de Enfermagem (ENF-001 a ENF-129) vira 1 vídeo.
 
+## Controle de postagens: consulte ANTES de produzir
+O dono marca "Postado" no artefato "Cronograma Trilha Enfermagem" (https://claude.ai/artifact/GSwbTCYciDna7vMyH4d7GK). Esse é o controle oficial.
+- Antes de toda produção, leia a coleção `postados` do artefato (ids `V-ENF-000` vídeo, `P-ENF-000` pôster; `p:true` = postado) e o `plano.json`.
+- Não refaça nem reenvie o que está postado. A próxima entrega são os 5 primeiros itens do plano ainda não postados, salvo pedido diferente.
+- Nunca marque, desmarque ou apague registros de `postados`: só o dono faz isso. Ao atualizar a página, preserve a coleção e os ids do plano.
+- Ao entregar, atualize no `plano.json` a legenda e o "pronto" dos itens novos.
+
 ## Pedidos comuns
 - "Produza a semana N": abra o cronograma (artefato "Cronograma Trilha Enfermagem", arquivo `plano.json`), veja os 5 itens e entregue 3 vídeos + 3 capas + 2 pôsteres + 5 legendas.
 - "Produza ENF-0XX": 1 vídeo + capa + legenda.
