@@ -16,6 +16,9 @@ O dono marca "Postado" no artefato "Cronograma Trilha Enfermagem" (https://claud
 - **Código de Ética:** o Cofen aprovou um novo em dez/2026 (vale 60 dias após sair no DOU). Antes de todo post de ética, confira no site do Cofen se já foi publicado e qual número recebeu.
 - Ao entregar, atualize no `plano.json` a legenda e o "pronto" dos itens novos.
 
+## Conteúdo completo (pedido do dono em 31/12/2026)
+Ao citar regra, escala, classificação ou sequência, ensine **inteira**, com todos os valores e o total, na fala e na tela. Nunca só um pedaço. Se não couber em 60 s, troque de tema ou faça um vídeo só dela. Exemplo aprovável: regra dos nove em `videos/queimadura.js` (corpo pintado por região).
+
 ## Pedidos comuns
 - "Produza a semana N": abra o cronograma (artefato "Cronograma Trilha Enfermagem", arquivo `plano.json`), veja os 5 itens e entregue 3 vídeos + 3 capas + 2 pôsteres + 5 legendas.
 - "Produza ENF-0XX": 1 vídeo + capa + legenda.
