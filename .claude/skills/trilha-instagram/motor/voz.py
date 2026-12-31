@@ -52,7 +52,7 @@ def avalia(g,f):
         if len(y)>24000: sot.append(br(y))
     rit=len(say)/d;env=np.array([np.abs(x[i:i+800]).max() for i in range(0,len(x)-800,800)]);mudo=0;at=0
     for v in env>.015: at=0 if v else at+.05;mudo=max(mudo,at)
-    fim=max(difflib.SequenceMatcher(None,n(c).split()[-1],(n(t).split() or [''])[-1]).ratio() for c in(say,cap))
+    fim=max(difflib.SequenceMatcher(None,x1(c).split()[-1],(x1(t).split() or [''])[-1]).ratio() for c in(say,cap))
     voz=float(RV@emb(x));ok=voz>.97 and min(sot)>.8 and txt>.84 and min(fr)>.78 and 9.5<rit<20 and mudo<1.1 and fim>.5
     return dict(ok=bool(ok),voz=round(voz,3),br=round(min(sot),2),txt=round(txt,2),fala=round(min(fr),2),rit=round(rit,1),mudo=round(mudo,2),fim=round(fim,2),ouviu=t,tm=tm)
 V={};T={}
